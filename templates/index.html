@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LexiAssist | AI Legal Assistance</title>
+    <meta
+      name="description"
+      content="LexiAssist is a responsive AI-powered legal assistance prototype for first-step legal guidance."
+    >
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9Oer+R0fy4k6YVhR+8abtTE1Pi6jizoU3BCsw2P0p/We"
+      crossorigin="anonymous"
+    >
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-lexi sticky-top">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#home" aria-label="LexiAssist home">
+          <span class="brand-mark"><i data-lucide="scale"></i></span>
+          <span>LexiAssist</span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNav"
+          aria-controls="mainNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto nav-pills align-items-lg-center gap-lg-1">
+            <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#assistant">Legal Assistant</a></li>
+            <li class="nav-item"><a class="nav-link" href="#sources">Data Sources</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main id="home">
+      <section class="workspace-section" id="assistant" aria-labelledby="assistantTitle">
+        <div class="container">
+          <div class="section-kicker">AI first-step legal guidance</div>
+          <div class="workspace-heading">
+            <div>
+              <h1 id="assistantTitle">LexiAssist</h1>
+              <p>
+                Describe a legal problem in plain English or Tamil. The prototype identifies the domain
+                and gives simple next steps, helplines, local support links, and a complaint action.
+              </p>
+            </div>
+            <div class="safety-strip">
+              <i data-lucide="badge-alert"></i>
+              <span>For immediate danger, call <strong>112</strong>. This platform does not replace lawyers, police, or courts.</span>
+            </div>
+          </div>
+
+          <div class="assistant-layout">
+            <aside class="insight-panel" aria-label="LexiAssist overview">
+              <div class="status-tile status-primary">
+                <span class="tile-label">Detected Domain</span>
+                <strong id="domainStatus">Waiting</strong>
+                <small id="confidenceStatus">Start a chat to classify the issue.</small>
+              </div>
+
+              <div class="mini-grid">
+                <div class="status-tile">
+                  <span class="tile-label">Prototype Domains</span>
+                  <strong>3</strong>
+                  <small>Women, consumer, property</small>
+                </div>
+                <div class="status-tile">
+                  <span class="tile-label">Languages</span>
+                  <strong>EN + TA</strong>
+                  <small>English and Tamil</small>
+                </div>
+              </div>
+
+              <div class="domain-stack" aria-label="Supported domains">
+                <button class="domain-chip" type="button" data-sample="My husband is threatening me and demanding dowry">
+                  <i data-lucide="shield-heart"></i>
+                  <span>Women-related issues</span>
+                </button>
+                <button class="domain-chip" type="button" data-sample="The shop sold me a defective phone and refuses refund">
+                  <i data-lucide="receipt-text"></i>
+                  <span>Consumer complaints</span>
+                </button>
+                <button class="domain-chip" type="button" data-sample="My neighbour has encroached on my land boundary">
+                  <i data-lucide="landmark"></i>
+                  <span>Property disputes</span>
+                </button>
+              </div>
+
+              <div class="voice-panel">
+                <div class="voice-head">
+                  <i data-lucide="phone-call"></i>
+                  <span>AI Voice Call Prototype</span>
+                </div>
+                <div class="call-flow">
+                  <span>Call Twilio number</span>
+                  <span>AI asks issue</span>
+                  <span>Speech is matched</span>
+                  <span>Voice guidance plays</span>
+                </div>
+                <a class="voice-endpoint" href="/voice/answer" target="_blank" rel="noreferrer">
+                  <i data-lucide="radio"></i>
+                  <span>/voice/answer</span>
+                </a>
+              </div>
+            </aside>
+
+            <section class="chat-panel" aria-label="LexiAssist chat">
+              <div class="chat-toolbar">
+                <div>
+                  <span class="assistant-dot"></span>
+                  <span class="toolbar-title">Legal Assistant</span>
+                </div>
+                <div class="toolbar-actions">
+                  <div class="language-toggle" role="group" aria-label="Select language">
+                    <button class="lang-btn active" type="button" data-lang="en">English</button>
+                    <button class="lang-btn" type="button" data-lang="ta">Tamil</button>
+                  </div>
+                  <button class="icon-btn" type="button" id="speakToggle" aria-label="Toggle voice output" title="Voice output">
+                    <i data-lucide="volume-2"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="chat-window" id="chatWindow" aria-live="polite">
+                <article class="message bot-message message-enter">
+                  <div class="message-avatar"><i data-lucide="bot"></i></div>
+                  <div class="bubble">
+                    <p class="mb-2">
+                      Hello, I am LexiAssist. Tell me what happened, and I will give first-step guidance in simple language.
+                    </p>
+                    <div class="quick-prompts">
+                      <button type="button" data-sample="I paid for an online order but the company is not giving a refund">Refund issue</button>
+                      <button type="button" data-sample="My landlord is forcing me to leave without notice">Property issue</button>
+                      <button type="button" data-sample="என் கணவர் என்னை மிரட்டுகிறார்">தமிழ் உதவி</button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <form class="chat-composer" id="chatForm">
+                <label for="messageInput" class="visually-hidden">Describe your legal issue</label>
+                <textarea
+                  id="messageInput"
+                  rows="2"
+                  placeholder="Type your legal problem here..."
+                  required
+                ></textarea>
+                <div class="composer-actions">
+                  <button class="icon-btn" type="button" id="micButton" aria-label="Start voice input" title="Voice input">
+                    <i data-lucide="mic"></i>
+                  </button>
+                  <button class="send-btn" type="submit">
+                    <span>Send</span>
+                    <i data-lucide="send-horizontal"></i>
+                  </button>
+                </div>
+              </form>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section" id="about" aria-labelledby="aboutTitle">
+        <div class="container">
+          <div class="section-kicker">About</div>
+          <div class="split-layout">
+            <div>
+              <h2 id="aboutTitle">Legal help made easier to understand</h2>
+              <p>
+                LexiAssist is built for common people who need a clear first step before approaching
+                an authority. The prototype keeps language simple, preserves emergency pathways, and
+                uses dataset-based matching for predictable hackathon demos.
+              </p>
+            </div>
+            <div class="principles-grid">
+              <div class="principle-item">
+                <i data-lucide="languages"></i>
+                <strong>Multilingual</strong>
+                <span>English and Tamil interaction for wider access.</span>
+              </div>
+              <div class="principle-item">
+                <i data-lucide="route"></i>
+                <strong>Step-by-step</strong>
+                <span>Guidance is broken into practical actions.</span>
+              </div>
+              <div class="principle-item">
+                <i data-lucide="map-pinned"></i>
+                <strong>Local support</strong>
+                <span>Links route users to nearby police, legal aid, and offices.</span>
+              </div>
+              <div class="principle-item">
+                <i data-lucide="file-check-2"></i>
+                <strong>Complaint ready</strong>
+                <span>Every response includes a legal complaint action.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section" id="sources" aria-labelledby="sourcesTitle">
+        <div class="container">
+          <div class="section-kicker">Data Sources</div>
+          <div class="sources-heading">
+            <h2 id="sourcesTitle">Prototype dataset references</h2>
+            <p>Dataset content is intentionally predefined and rule-based for reliable demonstration.</p>
+          </div>
+          <div class="source-grid">
+            {% for source in data_sources %}
+              <a class="source-card" href="{{ source.url }}" target="_blank" rel="noreferrer">
+                <i data-lucide="external-link"></i>
+                <strong>{{ source.name }}</strong>
+                <span>{{ source.description }}</span>
+              </a>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section contact-section" id="contact" aria-labelledby="contactTitle">
+        <div class="container">
+          <div class="contact-layout">
+            <div>
+              <div class="section-kicker">Contact</div>
+              <h2 id="contactTitle">Hackathon demo contact</h2>
+              <p>
+                Use this prototype for education and demonstration only. For a real emergency, call 112.
+                For free legal aid, call 15100 or visit the nearest District Legal Services Authority.
+              </p>
+            </div>
+            <form class="contact-form" aria-label="Contact form prototype">
+              <label>
+                Name
+                <input type="text" placeholder="Your name">
+              </label>
+              <label>
+                Message
+                <textarea rows="3" placeholder="Share feedback for the demo"></textarea>
+              </label>
+              <button type="button" class="send-btn">
+                <span>Submit</span>
+                <i data-lucide="arrow-right"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>
