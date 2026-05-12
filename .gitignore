@@ -5,3 +5,4 @@ __pycache__/
 .uv-python/
 .env
 *.log
+LexiAssist_Project/

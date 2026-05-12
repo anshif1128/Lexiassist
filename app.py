@@ -4,7 +4,7 @@ from html import escape
 
 from flask import Flask, Response, jsonify, render_template, request, url_for
 
-from legal_data import DATA_SOURCES, build_voice_guidance, match_legal_issue
+from legal_data import DATA_SOURCES, build_voice_guidance, get_workplace_faq_questions, match_legal_issue
 
 
 app = Flask(__name__)
@@ -20,7 +20,7 @@ def say_xml(text: str, language: str = "en-IN") -> str:
 
 @app.get("/")
 def index():
-    return render_template("index.html", data_sources=DATA_SOURCES)
+    return render_template("index.html", data_sources=DATA_SOURCES, workplace_faqs=get_workplace_faq_questions())
 
 
 @app.post("/api/legal-assist")

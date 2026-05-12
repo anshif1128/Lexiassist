@@ -99,6 +99,26 @@ DOMAINS: list[LegalDomain] = [
                 "in-laws",
                 "workplace harassment",
                 "sexual harassment",
+                "office harassment",
+                "office",
+                "workplace",
+                "boss",
+                "manager",
+                "hr",
+                "colleague",
+                "coworker",
+                "supervisor",
+                "internal committee",
+                "local committee",
+                "posh",
+                "unwanted comments",
+                "unwanted touch",
+                "promotion",
+                "salary",
+                "staring",
+                "jokes",
+                "retaliation",
+                "transfer",
                 "threat",
                 "blackmail",
                 "eve teasing",
@@ -429,6 +449,236 @@ DOMAINS: list[LegalDomain] = [
 ]
 
 
+WOMEN_WORKPLACE_FAQS: list[dict[str, Any]] = [
+    {
+        "id": "workplace_general",
+        "question": "I am being harassed in my office. What should I do?",
+        "keywords": ["harassed in my office", "office harassment", "workplace harassment", "harassed at work", "being harassed", "office"],
+        "answer": (
+            "Workplace harassment against a woman may come under the POSH Act, 2013. If the behaviour is sexual in nature, "
+            "unwelcome, repeated, threatening, or making the workplace unsafe, you can make a written complaint to the Internal "
+            "Committee at your workplace. If your office does not have one, approach the Local Committee through the district administration."
+        ),
+        "steps": [
+            "Write down each incident with date, time, place, names, and what was said or done.",
+            "Save messages, emails, call logs, screenshots, CCTV references, witness names, and HR communication.",
+            "Submit a written complaint to the Internal Committee or HR asking them to forward it to the committee.",
+            "If you feel unsafe or there is assault, stalking, or threat, call 112 or go to the nearest police station.",
+        ],
+    },
+    {
+        "id": "unwanted_comments",
+        "question": "My boss or colleague makes unwanted comments, jokes, or messages. Is it harassment?",
+        "keywords": ["unwanted comments", "dirty jokes", "sexual jokes", "messages", "whatsapp", "boss comments", "colleague comments"],
+        "answer": (
+            "Unwelcome sexual comments, jokes, messages, gestures, or repeated personal remarks can be treated as sexual harassment "
+            "when they make you uncomfortable or create a hostile workplace. You do not have to tolerate it just because it is called a joke."
+        ),
+        "steps": [
+            "Save screenshots, emails, chat messages, call details, and dates of verbal comments.",
+            "Tell the person clearly to stop if it feels safe to do so.",
+            "Report it in writing to the Internal Committee, HR, or a trusted senior.",
+            "Ask for written acknowledgement of your complaint.",
+        ],
+    },
+    {
+        "id": "unwanted_touch",
+        "question": "Someone at work touched me without permission. What can I do?",
+        "keywords": ["touched me", "unwanted touch", "physical touch", "grabbed", "hugged", "held my hand", "assault"],
+        "answer": (
+            "Unwanted physical contact can be a serious workplace harassment issue and may also be a criminal offence depending on the facts. "
+            "Your safety comes first. You can complain to the Internal Committee and contact police if there was force, assault, threat, or fear."
+        ),
+        "steps": [
+            "Move to a safe place and contact someone you trust.",
+            "Write the incident details immediately while your memory is fresh.",
+            "Preserve CCTV location details, witness names, messages, and any medical record if needed.",
+            "File a complaint with the Internal Committee and call 112 if there is immediate danger.",
+        ],
+    },
+    {
+        "id": "quid_pro_quo",
+        "question": "My manager is asking for personal favors for promotion, salary, or job safety.",
+        "keywords": ["promotion", "salary", "personal favor", "job safety", "favour", "quid pro quo", "manager asking", "boss asking"],
+        "answer": (
+            "Demanding personal or sexual favours in exchange for promotion, salary, transfer, marks, contract renewal, or job security is a serious "
+            "form of workplace sexual harassment. This should be recorded and reported to the Internal Committee."
+        ),
+        "steps": [
+            "Do not agree to private meetings that make you unsafe.",
+            "Save messages, call records, meeting invites, performance notes, and any proof of pressure.",
+            "Write a complaint describing what was demanded and what benefit or threat was attached.",
+            "Ask the committee for interim protection such as change of reporting manager or work arrangement.",
+        ],
+    },
+    {
+        "id": "hr_ignored",
+        "question": "HR is ignoring my harassment complaint. What should I do next?",
+        "keywords": ["hr ignoring", "hr not helping", "no response", "complaint ignored", "company ignored", "hr refused"],
+        "answer": (
+            "If HR ignores the complaint, ask for the Internal Committee details in writing. Under the POSH framework, complaints should be handled "
+            "by the committee, not informally buried. Keep proof that you reported it."
+        ),
+        "steps": [
+            "Send a polite follow-up email asking for the Internal Committee contact and complaint acknowledgement.",
+            "Keep copies of all HR emails and dates of verbal meetings.",
+            "If the workplace does not act, approach the Local Committee or District Legal Services Authority.",
+            "For threats or assault, contact police separately.",
+        ],
+    },
+    {
+        "id": "no_internal_committee",
+        "question": "My company does not have an Internal Committee. Where can I complain?",
+        "keywords": ["no internal committee", "no ic", "no posh committee", "company no committee", "internal complaints committee"],
+        "answer": (
+            "If the workplace has no Internal Committee, you can approach the Local Committee set up at the district level. Small workplaces and cases "
+            "where the complaint is against the employer can also go to the Local Committee."
+        ),
+        "steps": [
+            "Ask HR in writing whether an Internal Committee exists.",
+            "Find the District Officer, Local Committee, or Women and Child Development office near you.",
+            "Carry a written complaint and copies of proof.",
+            "You can also seek help from NALSA free legal aid at 15100.",
+        ],
+    },
+    {
+        "id": "evidence",
+        "question": "What proof should I collect for an office harassment complaint?",
+        "keywords": ["proof", "evidence", "screenshots", "witness", "what proof", "collect"],
+        "answer": (
+            "You can use many forms of proof: messages, emails, call logs, calendar invites, photos, CCTV location details, witness names, medical papers, "
+            "or notes written soon after the incident. Even if you do not have perfect proof, you can still explain the facts clearly."
+        ),
+        "steps": [
+            "Create a timeline with dates, places, people present, and exact words or actions.",
+            "Save digital proof in more than one safe place.",
+            "Write witness names and what they may have seen or heard.",
+            "Do not edit or delete original messages.",
+        ],
+    },
+    {
+        "id": "outside_office",
+        "question": "Can I complain if harassment happened during travel, office party, or online work chat?",
+        "keywords": ["office party", "travel", "cab", "online meeting", "work chat", "outside office", "work trip"],
+        "answer": (
+            "Yes, a workplace can include work-related travel, office events, online meetings, client locations, transport arranged by the employer, "
+            "and work communication channels. If the incident is linked to work, you can still report it."
+        ),
+        "steps": [
+            "Mention how the incident was connected to work.",
+            "Save travel details, event invites, chat links, emails, and witness names.",
+            "File the complaint with the Internal Committee or Local Committee.",
+            "If there was physical danger, call 112 or contact police.",
+        ],
+    },
+    {
+        "id": "time_limit",
+        "question": "What is the time limit to file a POSH complaint?",
+        "keywords": ["time limit", "deadline", "three months", "3 months", "late complaint", "delay"],
+        "answer": (
+            "A POSH complaint is generally made within 3 months from the incident. If there were multiple incidents, count from the last incident. "
+            "The committee may extend time when there is a valid reason for delay."
+        ),
+        "steps": [
+            "File as early as possible.",
+            "If delayed, explain the reason clearly in the complaint.",
+            "Attach proof that shows continuing harassment if it happened repeatedly.",
+            "Ask a legal aid authority or lawyer if you are unsure about limitation.",
+        ],
+    },
+    {
+        "id": "confidentiality",
+        "question": "Will my name and complaint be kept confidential?",
+        "keywords": ["confidential", "privacy", "identity", "name revealed", "secret", "leak"],
+        "answer": (
+            "POSH complaints are expected to be handled confidentially. Your identity, complaint details, witness details, and inquiry material should not "
+            "be casually shared in the office. If people are spreading your complaint, record it and inform the committee."
+        ),
+        "steps": [
+            "Mark your complaint as confidential.",
+            "Share details only with the committee, trusted support people, or legal authorities.",
+            "Document any gossip, threats, or leaks after filing.",
+            "Ask the committee in writing to protect confidentiality.",
+        ],
+    },
+    {
+        "id": "retaliation",
+        "question": "Can my company punish, transfer, or fire me for complaining?",
+        "keywords": ["fire me", "terminate", "transfer me", "retaliation", "punish", "demotion", "bad appraisal"],
+        "answer": (
+            "Punishing a complainant for reporting harassment can be treated as retaliation. Keep records of sudden transfer, demotion, bad appraisal, "
+            "salary issue, workload change, or threats after your complaint."
+        ),
+        "steps": [
+            "Save proof of your complaint date and any action taken against you after it.",
+            "Write to the committee that you fear retaliation.",
+            "Ask for interim protection while the inquiry is pending.",
+            "Contact legal aid or a lawyer if your job is threatened.",
+        ],
+    },
+    {
+        "id": "interim_relief",
+        "question": "Can I ask for leave, transfer, or protection during the inquiry?",
+        "keywords": ["leave", "transfer", "protection", "interim relief", "change team", "reporting manager"],
+        "answer": (
+            "You can request temporary support during the inquiry, such as change of reporting manager, work location, leave, or directions that the accused "
+            "should not contact you. Ask for it in writing and explain why it is needed for safety or mental peace."
+        ),
+        "steps": [
+            "State the specific protection you need.",
+            "Explain the risk or difficulty in continuing regular work.",
+            "Ask the committee or employer to confirm the arrangement in writing.",
+            "Keep proof if the accused continues contact.",
+        ],
+    },
+    {
+        "id": "police_or_committee",
+        "question": "Should I go to police or only complain to the Internal Committee?",
+        "keywords": ["police or committee", "police", "fir", "criminal", "only committee", "where to complain"],
+        "answer": (
+            "The Internal Committee handles workplace action under POSH. Police should be contacted immediately when there is assault, stalking, threats, "
+            "blackmail, force, or any immediate danger. In serious cases, both routes may be needed."
+        ),
+        "steps": [
+            "Call 112 if there is immediate danger.",
+            "Use the Internal Committee for workplace inquiry and employer action.",
+            "Use police for criminal offences, threats, or physical safety.",
+            "Keep copies of both complaints and acknowledgement numbers.",
+        ],
+    },
+    {
+        "id": "senior_accused",
+        "question": "What if the accused person is my boss, owner, or a senior manager?",
+        "keywords": ["owner", "senior manager", "boss", "ceo", "founder", "employer accused", "reporting manager"],
+        "answer": (
+            "A complaint can still be made even if the accused is senior. If you cannot safely complain internally, or the complaint is against the employer, "
+            "approach the Local Committee or seek legal aid support."
+        ),
+        "steps": [
+            "Avoid private confrontation if it can affect your safety or job.",
+            "Preserve proof and write a factual complaint.",
+            "Ask for the Internal Committee details, or approach the Local Committee if internal reporting is unsafe.",
+            "Seek help from NALSA, District Legal Services Authority, or a lawyer.",
+        ],
+    },
+    {
+        "id": "write_complaint",
+        "question": "How should I write an office harassment complaint?",
+        "keywords": ["write complaint", "format", "complaint letter", "draft complaint", "how to complain"],
+        "answer": (
+            "Write the complaint in simple language. Mention who harassed you, what happened, when and where it happened, who may have seen it, what proof "
+            "you have, and what help you need. Ask for acknowledgement after submitting it."
+        ),
+        "steps": [
+            "Start with your name, department, contact, and the accused person's name/designation.",
+            "Describe incidents in date order with facts, not long arguments.",
+            "List attached proof and witness names.",
+            "End by asking for POSH inquiry, confidentiality, and interim protection if needed.",
+        ],
+    },
+]
+
+
 FALLBACK = {
     "domain": {"en": "General legal guidance", "ta": "பொது சட்ட வழிகாட்டல்"},
     "law_name": {
@@ -527,8 +777,93 @@ def _domain_to_response(
     }
 
 
+def _score_workplace_faq(message: str, faq: dict[str, Any]) -> tuple[int, list[str]]:
+    normalized = message.casefold()
+    matched: list[str] = []
+    score = 0
+
+    for keyword in faq["keywords"]:
+        if keyword.casefold() in normalized:
+            matched.append(keyword)
+            score += 4 if " " in keyword else 2
+
+    question_terms = [
+        term.strip("?.!,")
+        for term in faq["question"].casefold().split()
+        if len(term.strip("?.!,")) > 4
+    ]
+    for term in question_terms:
+        if term in normalized:
+            score += 1
+
+    return score, matched[:6]
+
+
+def _best_workplace_faq(message: str) -> tuple[dict[str, Any] | None, int, list[str]]:
+    scored = [(_score_workplace_faq(message, faq), faq) for faq in WOMEN_WORKPLACE_FAQS]
+    scored.sort(key=lambda item: item[0][0], reverse=True)
+    (score, matched_keywords), faq = scored[0]
+    if score >= 4:
+        return faq, score, matched_keywords
+    return None, 0, []
+
+
+def _workplace_faq_to_response(
+    faq: dict[str, Any],
+    language: str,
+    score: int,
+    matched_keywords: list[str],
+) -> dict[str, Any]:
+    women_domain = next(domain for domain in DOMAINS if domain.key == "women")
+    law_name = "Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013 (POSH Act)"
+    support_links = [
+        *women_domain.support_links,
+        {
+            "label": "Find Local Committee or Women and Child Development office",
+            "label_ta": "Local Committee அல்லது Women and Child Development அலுவலகத்தை காண்க",
+            "url": "https://www.google.com/maps/search/Women+and+Child+Development+office+near+me",
+            "type": "maps",
+        },
+    ]
+
+    return {
+        "matched": True,
+        "domainKey": "women",
+        "domain": women_domain.label[language],
+        "icon": women_domain.icon,
+        "confidence": min(98, 72 + (score * 4)),
+        "matchedKeywords": matched_keywords,
+        "lawName": law_name if language == "en" else women_domain.law_name[language],
+        "faqId": faq["id"],
+        "faqQuestion": faq["question"],
+        "explanation": faq["answer"] if language == "en" else women_domain.explanation[language],
+        "steps": faq["steps"] if language == "en" else women_domain.steps[language],
+        "helplines": women_domain.helplines,
+        "supportLinks": _localized_links(support_links, language),
+        "complaint": {
+            "label": women_domain.complaint["label_ta"] if language == "ta" else women_domain.complaint["label"],
+            "url": women_domain.complaint["url"],
+        },
+        "safetyNote": (
+            "If there is physical assault, stalking, blackmail, threat, or immediate danger, call 112 or visit the nearest police station."
+            if language == "en"
+            else women_domain.safety_note[language]
+        ),
+        "disclaimer": LEGAL_DISCLAIMER[language],
+        "language": language,
+    }
+
+
+def get_workplace_faq_questions() -> list[str]:
+    return [faq["question"] for faq in WOMEN_WORKPLACE_FAQS]
+
+
 def match_legal_issue(message: str, language: str | None = None) -> dict[str, Any]:
     selected_language = detect_language(message, language)
+    faq, faq_score, faq_keywords = _best_workplace_faq(message)
+    if faq and selected_language == "en":
+        return _workplace_faq_to_response(faq, selected_language, faq_score, faq_keywords)
+
     scored = [(_score_domain(message, domain), domain) for domain in DOMAINS]
     scored.sort(key=lambda item: item[0][0], reverse=True)
     (score, matched_keywords), top_domain = scored[0]

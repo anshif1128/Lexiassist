@@ -103,6 +103,18 @@
                 </button>
               </div>
 
+              <details class="faq-panel">
+                <summary>
+                  <i data-lucide="list-checks"></i>
+                  <span>Workplace Harassment FAQs</span>
+                </summary>
+                <div class="faq-chip-list">
+                  {% for faq in workplace_faqs %}
+                    <button type="button" data-sample="{{ faq }}">{{ loop.index }}. {{ faq }}</button>
+                  {% endfor %}
+                </div>
+              </details>
+
               <div class="voice-panel">
                 <div class="voice-head">
                   <i data-lucide="phone-call"></i>
